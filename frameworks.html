@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能体开发框架 - 全面对比与选择指南</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background: rgba(37, 99, 235, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--dark);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .framework-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .framework-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary);
+        }
+        
+        .framework-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .framework-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+        
+        .framework-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .framework-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .meta-tag {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .pros, .cons {
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        
+        .pros {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .cons {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .pros h4, .cons h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pros h4 {
+            color: #10b981;
+        }
+        
+        .cons h4 {
+            color: #ef4444;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table th {
+            background: rgba(37, 99, 235, 0.05);
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(37, 99, 235, 0.02);
+        }
+        
+        .recommendation {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header, .content-card {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .framework-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🛠️</div>
+                <div>
+                    <h1>AI智能体开发框架</h1>
+                    <p class="subtitle">全面对比、选择指南与最佳实践</p>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="#langchain">LangChain</a>
+                <a href="#autogen">AutoGen</a>
+                <a href="#crewai">CrewAI</a>
+                <a href="#comparison">框架对比</a>
+            </nav>
+        </header>
+        
+        <a href="index.html" class="back-button">← 返回首页</a>
+        
+        <div class="content-card">
+            <h2>选择适合的AI智能体开发框架</h2>
+            <p>选择合适的开发框架是AI智能体项目成功的关键。不同的框架有不同的设计理念、功能特点和适用场景。本指南将帮助你全面了解主流框架，做出明智的选择。</p>
+            
+            <div class="framework-grid">
+                <div id="langchain" class="framework-card">
+                    <div class="framework-header">
+                        <div class="framework-icon">🔗</div>
+                        <div class="framework-title">LangChain</div>
+                    </div>
+                    
+                    <div class="framework-meta">
+                        <span class="meta-tag">最流行</span>
+                        <span class="meta-tag">生态丰富</span>
+                        <span class="meta-tag">学习曲线中等</span>
+                    </div>
+                    
+                    <p>LangChain是一个用于构建LLM驱动应用程序的框架。它提供了丰富的组件和工具链，支持多种LLM、向量数据库和数据连接器。</p>
+                    
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✅ 优点</h4>
+                            <ul>
+                                <li>社区活跃，文档完善</li>
+                                <li>支持多种LLM和工具</li>
+                                <li>丰富的集成和扩展</li>
+                                <li>成熟的生态系统</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cons">
+                            <h4>⚠️ 缺点</h4>
+                            <ul>
+                                <li>学习曲线较陡</li>
+                                <li>抽象层较多</li>
+                                <li>性能开销较大</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p><strong>适用场景：</strong>需要丰富功能和强大生态的复杂应用</p>
+                </div>
+                
+                <div id="autogen" class="framework-card">
+                    <div class="framework-header">
+                        <div class="framework-icon">🤖</div>
+                        <div class="framework-title">AutoGen</div>
+                    </div>
+                    
+                    <div class="framework-meta">
+                        <span class="meta-tag">微软出品</span>
+                        <span class="meta-tag">多智能体</span>
+                        <span class="meta-tag">对话驱动</span>
+                    </div>
+                    
+                    <p>AutoGen是微软推出的多智能体对话框架，专注于创建可以相互协作、对话和解决问题的智能体群组。</p>
+                    
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✅ 优点</h4>
+                            <ul>
+                                <li>强大的多智能体协作</li>
+                                <li>灵活的对话模式</li>
+                                <li>良好的可扩展性</li>
+                                <li>微软生态支持</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cons">
+                            <h4>⚠️ 缺点</h4>
+                            <ul>
+                                <li>相对较新</li>
+                                <li>社区规模较小</li>
+                                <li>部署复杂度较高</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p><strong>适用场景：</strong>需要多智能体协作的复杂任务</p>
+                </div>
+                
+                <div id="crewai" class="framework-card">
+                    <div class="framework-header">
+                        <div class="framework-icon">👥</div>
+                        <div class="framework-title">CrewAI</div>
+                    </div>
+                    
+                    <div class="framework-meta">
+                        <span class="meta-tag">角色驱动</span>
+                        <span class="meta-tag">任务管理</span>
+                        <span class="meta-tag">流程清晰</span>
+                    </div>
+                    
+                    <p>CrewAI专注于多智能体协作，提供清晰的角色定义、任务分配和流程管理功能，适合构建有明确分工的智能体团队。</p>
+                    
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✅ 优点</h4>
+                            <ul>
+                                <li>清晰的架构设计</li>
+                                <li>优秀的任务管理</li>
+                                <li>易于理解和调试</li>
+                                <li>良好的文档支持</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cons">
+                            <h4>⚠️ 缺点</h4>
+                            <ul>
+                                <li>功能相对集中</li>
+                                <li>生态还在发展中</li>
+                                <li>定制化程度有限</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p><strong>适用场景：</strong>需要明确角色分工的团队协作任务</p>
+                </div>
+            </div>
+            
+            <h3 id="comparison">框架详细对比</h3>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>特性</th>
+                        <th>LangChain</th>
+                        <th>AutoGen</th>
+                        <th>CrewAI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>核心定位</strong></td>
+                        <td>LLM应用开发框架</td>
+                        <td>多智能体对话框架</td>
+                        <td>多智能体协作框架</td>
+                    </tr>
+                    <tr>
+                        <td><strong>学习曲线</strong></td>
+                        <td>中等偏上</td>
+                        <td>中等</td>
+                        <td>较低</td>
+                    </tr>
+                    <tr>
+                        <td><strong>社区活跃度</strong></td>
+                        <td>非常高</td>
+                        <td>中等</td>
+                        <td>快速增长</td>
+                    </tr>
+                    <tr>
+                        <td><strong>文档质量</strong></td>
+                        <td>优秀</td>
+                        <td>良好</td>
+                        <td>良好</td>
+                    </tr>
+                    <tr>
+                        <td><strong>部署复杂度</strong></td>
+                        <td>中等</td>
+                        <td>较高</td>
+                        <td>较低</td>
+                    </tr>
+                    <tr>
+                        <td><strong>扩展性</strong></td>
+                        <td>极强</td>
+                        <td>强</td>
+                        <td>中等</td>
+                    </tr>
+                    <tr>
+                        <td><strong>生产就绪</strong></td>
+                        <td>是</td>
+                        <td>部分</td>
+                        <td>是</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="recommendation">
+                <h3>📋 选择建议</h3>
+                <p><strong>选择LangChain如果：</strong>你需要最丰富的功能和生态，项目复杂度高，愿意投入学习时间。</p>
+                <p><strong>选择AutoGen如果：</strong>你的项目需要复杂的多智能体对话和协作，且对微软生态有偏好。</p>
+                <p><strong>选择CrewAI如果：</strong>你需要清晰的团队协作架构，快速上手，项目结构相对简单。</p>
+                <p><strong>新手建议：</strong>从CrewAI开始学习基础概念，然后根据需求迁移到其他框架。</p>
+            </div>
+            
+            <h3>学习资源</h3>
+            <ul>
+                <li><strong>LangChain官方文档：</strong>https://python.langchain.com/</li>
+                <li><strong>AutoGen GitHub：</strong>https://github.com/microsoft/autogen</li>
+                <li><strong>CrewAI文档：</strong>https://docs.crewai.com/</li>
+                <li><strong>框架对比文章：</strong>https://www.promptingguide.ai/research/agent-frameworks</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>© 2024 AI智能体开发知识库 | 框架对比指南</p>
+            <p>本内容基于2024年3月的最新信息，框架生态持续快速发展中</p>
+        </footer>
+    </div>
+</body>
+</html>
